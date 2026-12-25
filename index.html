@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="si" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>බුලත් කඩේ POS (23.1.23v)</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("bulath_pos_23_1_23v_theme") ||
+          localStorage.getItem("bulath_pos_23_1_22v_theme") ||
+          localStorage.getItem("bulath_pos_23_1_21v_theme") ||
+          localStorage.getItem("bulath_pos_23_1_20v_theme") ||
+          localStorage.getItem("bulath_pos_23_1_19v_theme") ||
+          localStorage.getItem("bulath_pos_23_1_18v_theme") ||
+          localStorage.getItem("bulath_pos_v83_theme");
+        var theme = (saved === "dark" || saved === "light") ? saved : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.style.colorScheme = "light";
+      }
+    })();
+  </script>
+  <style>
+    :root,
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-page: #eef3f7;
+      --bg-glow-1: rgba(5, 150, 105, 0.09);
+      --bg-glow-2: rgba(37, 99, 235, 0.08);
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-muted: #e6ecf2;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --text-soft: #64748b;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --topbar-grad: linear-gradient(135deg, #ffffff 0%, #f4fbf8 65%, #eff6ff 100%);
+      --title-grad: linear-gradient(135deg, #047857 0%, #1d4ed8 100%);
+      --vita-card-grad: linear-gradient(180deg, #f5fcf9 0%, #ffffff 48%);
+      --vita-btn-grad: linear-gradient(145deg, #ffffff 0%, #f0fdf8 100%);
+      --loose-card-grad: linear-gradient(180deg, #fffcf3 0%, #ffffff 48%);
+      --loose-item-grad: linear-gradient(145deg, #fffdf7 0%, #f8fafc 100%);
+      --fuel-card-grad: linear-gradient(180deg, #f4f8ff 0%, #ffffff 48%);
+      --fuel-block-grad: linear-gradient(160deg, #f8fbff 0%, #f1f5f9 100%);
+      --custom-card-grad: linear-gradient(180deg, #f8f5ff 0%, #ffffff 48%);
+      --custom-btn-grad: linear-gradient(145deg, #ffffff 0%, #f5f3ff 100%);
+      --total-box-grad: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      --toast-grad: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      --toast-border: rgba(255, 255, 255, 0.14);
+
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --amber: #d97706;
+      --amber-dark: #b45309;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --violet: #7c3aed;
+      --violet-dark: #6d28d9;
+      --violet-light: #f5f3ff;
+      --violet-border: #ddd6fe;
+
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-light: #fef2f2;
+      --red-border: #fecaca;
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0b1120;
+      --bg-glow-1: rgba(16, 185, 129, 0.11);
+      --bg-glow-2: rgba(59, 130, 246, 0.11);
+      --bg-card: #111827;
+      --bg-soft: #172033;
+      --bg-muted: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border-light: #243247;
+      --border-strong: #334155;
+
+      --topbar-grad: linear-gradient(135deg, #111827 0%, #102424 60%, #121e36 100%);
+      --title-grad: linear-gradient(135deg, #34d399 0%, #60a5fa 100%);
+      --vita-card-grad: linear-gradient(180deg, #102221 0%, #111827 52%);
+      --vita-btn-grad: linear-gradient(145deg, #162232 0%, #102925 100%);
+      --loose-card-grad: linear-gradient(180deg, #241d11 0%, #111827 52%);
+      --loose-item-grad: linear-gradient(145deg, #1c1b18 0%, #172033 100%);
+      --fuel-card-grad: linear-gradient(180deg, #111e33 0%, #111827 52%);
+      --fuel-block-grad: linear-gradient(160deg, #142238 0%, #172033 100%);
+      --custom-card-grad: linear-gradient(180deg, #1c1630 0%, #111827 52%);
+      --custom-btn-grad: linear-gradient(145deg, #191d30 0%, #201936 100%);
+      --total-box-grad: linear-gradient(135deg, #0c2922 0%, #10352b 100%);
+      --toast-grad: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      --toast-border: rgba(148, 163, 184, 0.25);
+
+      --emerald: #10b981;
+      --emerald-dark: #34d399;
+      --emerald-light: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(52, 211, 153, 0.34);
+
+      --amber: #f59e0b;
+      --amber-dark: #fbbf24;
+      --amber-light: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.34);
+
+      --blue: #3b82f6;
+      --blue-dark: #60a5fa;
+      --blue-light: rgba(59, 130, 246, 0.15);
+      --blue-border: rgba(96, 165, 250, 0.34);
+
+      --violet: #8b5cf6;
+      --violet-dark: #a78bfa;
+      --violet-light: rgba(139, 92, 246, 0.15);
+      --violet-border: rgba(167, 139, 250, 0.34);
+
+      --red: #ef4444;
+      --red-dark: #f87171;
+      --red-light: rgba(239, 68, 68, 0.16);
+      --red-border: rgba(248, 113, 113, 0.35);
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.48);
+    }
+
+    :root {
+      --radius-sm: 9px;
+      --radius-md: 13px;
+      --radius-lg: 18px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: rgba(5, 150, 105, 0.16); }
+
+    html, body {
+      background:
+        radial-gradient(circle at 8% 0%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 92% 6%, var(--bg-glow-2), transparent 40%),
+        var(--bg-page);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Sinhala", sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      transition: transform 0.15s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:active { transform: scale(0.965); }
+
+    .app-shell { max-width: 1280px; margin: 0 auto; padding: 12px 14px 52px; }
+
+    .topbar {
+      background: var(--topbar-grad);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 13px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand-block { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-title { font-size: 20px; font-weight: 900; background: var(--title-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .version-badge { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #fff; font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 999px; }
+    .brand-sub { width: 100%; font-size: 12.5px; color: var(--text-soft); }
+    .top-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .clock-pill, .today-pill, .sync-pill { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 6px 12px; font-size: 12.5px; font-weight: 800; }
+    .today-pill { background: var(--emerald-light); border-color: var(--emerald-border); color: var(--emerald-dark); }
+    .sync-pill { background: var(--blue-light); border-color: var(--blue-border); color: var(--blue-dark); }
+    .sync-pill.offline { background: var(--amber-light); border-color: var(--amber-border); color: var(--amber-dark); }
+
+    .theme-switch-btn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
+    .theme-track { width: 34px; height: 18px; border-radius: 999px; background: var(--bg-muted); border: 1px solid var(--border-strong); position: relative; display: inline-flex; align-items: center; padding: 2px; }
+    :root[data-theme="dark"] .theme-track { background: #2563eb; border-color: #3b82f6; }
+    .theme-knob { width: 12px; height: 12px; border-radius: 50%; background: var(--text-main); transition: transform 0.2s ease; }
+    :root[data-theme="dark"] .theme-knob { transform: translateX(16px); background: #fff; }
+
+    .tab-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+    .tab-btn { flex: 0 0 auto; padding: 10px 15px; font-size: 13.5px; font-weight: 800; color: var(--text-muted); border: 1px solid var(--border-light); border-radius: var(--radius-md); white-space: nowrap; }
+    .tab-btn.active { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #fff; border-color: #047857; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .pos-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 14px; align-items: start; }
+    @media (max-width: 920px) { .pos-grid { grid-template-columns: 1fr; } }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-sm); margin-bottom: 14px; }
+    .card-vita { border-top: 3px solid var(--emerald); background: var(--vita-card-grad); }
+    .card-loose { border-top: 3px solid var(--amber); background: var(--loose-card-grad); }
+    .card-fuel { border-top: 3px solid var(--blue); background: var(--fuel-card-grad); }
+    .card-custom { border-top: 3px solid var(--violet); background: var(--custom-card-grad); }
+    .card-bill { border-top: 3px solid var(--emerald-dark); }
+
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--bg-muted); }
+    .card-title { font-size: 16px; font-weight: 800; }
+    .card-hint { font-size: 12px; color: var(--text-soft); }
+
+    .price-edit-toggle-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 999px;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-light);
+      color: var(--amber-dark);
+    }
+    .price-edit-toggle-btn.active {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #fff;
+      border-color: #b45309;
+    }
+
+    body.price-edit-mode .vita-btn,
+    body.price-edit-mode .custom-item-btn,
+    body.price-edit-mode .measure-btn,
+    body.price-edit-mode #dunkola250Btn {
+      outline: 2px dashed var(--amber);
+      outline-offset: 2px;
+      border-color: var(--amber) !important;
+    }
+
+    .vita-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .vita-btn { text-align: center; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--emerald-border); background: var(--vita-btn-grad); display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .vita-name { font-size: 15px; font-weight: 800; }
+    .vita-price { font-size: 12.5px; font-weight: 800; color: var(--emerald-dark); }
+
+    .custom-item-btn { text-align: center; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--violet-border); background: var(--custom-btn-grad); display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .custom-item-price { font-size: 12.5px; font-weight: 800; color: var(--violet-dark); }
+
+    .loose-item { border: 1px solid var(--amber-border); background: var(--loose-item-grad); border-radius: var(--radius-md); padding: 12px; margin-bottom: 10px; }
+    .loose-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .loose-label { font-weight: 800; font-size: 14.5px; }
+    .loose-subtotal { font-weight: 800; font-size: 14px; color: var(--amber-dark); background: var(--amber-light); border: 1px solid var(--amber-border); padding: 2px 9px; border-radius: 999px; }
+
+    .dual-input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 560px) { .dual-input-grid { grid-template-columns: 1fr; } }
+
+    .mini-field-label { display: block; font-size: 11.5px; font-weight: 800; color: var(--text-soft); margin-bottom: 4px; }
+    .input-control { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-card); font-size: 14px; font-weight: 600; }
+
+    .qty-preset-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+    .dunkola-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .quick-add-btn { padding: 9px 6px; font-size: 13px; font-weight: 800; border: 1px solid var(--amber-border); color: var(--amber-dark); }
+
+    .fuel-block { border: 1px solid var(--blue-border); border-radius: var(--radius-md); padding: 12px; margin-bottom: 12px; background: var(--fuel-block-grad); }
+    .fuel-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .fuel-header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .fuel-title { font-size: 15px; font-weight: 900; color: var(--blue-dark); }
+
+    .fuel-edit-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 999px;
+      border: 1px solid var(--blue-border);
+      background: var(--blue-light);
+      color: var(--blue-dark);
+    }
+    .fuel-edit-btn:hover { background: var(--blue); color: #fff; }
+
+    .two-t-toggle-btn { padding: 5px 13px; font-size: 13px; font-weight: 800; border-radius: 999px; }
+    .two-t-toggle-btn.active { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #fff; border-color: #b45309; }
+
+    .fuel-measures { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .measure-btn { position: relative; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--blue-border); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .measure-btn.custom-override { border-color: var(--amber); background: var(--amber-light); }
+    .measure-name { font-size: 13.5px; font-weight: 800; }
+    .measure-price { font-size: 11.5px; font-weight: 800; color: var(--blue-dark); }
+    .measure-btn.custom-override .measure-price { color: var(--amber-dark); }
+    .measure-tag { font-size: 10px; font-weight: 800; color: var(--amber-dark); }
+
+    .custom-liter-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed var(--blue-border); }
+    .custom-liter-label { font-size: 13px; font-weight: 800; color: var(--text-muted); }
+    .custom-liter-input { width: 112px; padding: 8px 10px; font-size: 14px; font-weight: 800; }
+
+    .bill-sticky { position: sticky; top: 12px; }
+    .bill-items-list { max-height: 320px; overflow-y: auto; margin-bottom: 12px; border: 1px solid var(--border-light); border-radius: var(--radius-sm); background: var(--bg-soft); }
+    .bill-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 10px; border-bottom: 1px solid var(--border-light); background: var(--bg-card); }
+    .bill-row:last-child { border-bottom: none; }
+    .bill-row-title { font-size: 13.5px; font-weight: 700; }
+    .bill-row-meta { font-size: 11.5px; color: var(--text-soft); }
+    .bill-row-actions { display: flex; align-items: center; gap: 5px; }
+    .qty-btn { width: 26px; height: 26px; font-weight: 800; }
+    .del-btn { padding: 4px 8px; font-size: 12px; font-weight: 700; color: var(--red-dark); background: var(--red-light); border-color: var(--red-border); }
+
+    .bill-total-box { background: var(--total-box-grad); border: 1px solid var(--emerald-border); border-radius: var(--radius-md); padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .bill-total-label, .bill-total-val { font-weight: 900; color: var(--emerald-dark); }
+    .bill-total-val { font-size: 20px; }
+
+    .cash-change-panel { background: var(--bg-soft); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 10px 12px; margin-bottom: 10px; }
+    .cash-change-panel.hidden { display: none; }
+    .cash-row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .cash-row-top label { font-size: 13px; font-weight: 800; }
+    .cash-input { width: 155px; padding: 8px 10px; font-size: 15px; font-weight: 800; text-align: right; }
+    .quick-cash-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-bottom: 8px; }
+    .quick-cash-btn { padding: 6px 4px; font-size: 11.5px; font-weight: 800; }
+    .balance-box { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--blue-light); border: 1px solid var(--blue-border); color: var(--blue-dark); font-weight: 800; font-size: 14px; }
+    .balance-box.short { background: var(--red-light); border-color: var(--red-border); color: var(--red-dark); }
+
+    .pay-mode-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .pay-mode-btn { padding: 9px; font-size: 13.5px; font-weight: 800; }
+    .pay-mode-btn.active-cash { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #fff; border-color: #047857; }
+    .pay-mode-btn.active-credit { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #fff; border-color: #b45309; }
+
+    .credit-box { background: var(--amber-light); border: 1px solid var(--amber-border); border-radius: var(--radius-sm); padding: 10px; margin-bottom: 10px; display: none; }
+    .credit-box.show { display: block; }
+
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-primary { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #fff; border-color: #047857; padding: 11px 14px; font-size: 14px; font-weight: 800; }
+    .btn-secondary { background: var(--bg-soft); padding: 11px 14px; font-size: 13.5px; font-weight: 700; }
+    .btn-danger { background: var(--red-light); color: var(--red-dark); border-color: var(--red-border); padding: 9px 12px; font-size: 13px; font-weight: 700; }
+
+    .settings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-label { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+    .summary-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box { border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 12px; background: var(--bg-soft); }
+    .stat-label { font-size: 12px; font-weight: 700; color: var(--text-soft); margin-bottom: 4px; }
+    .stat-value { font-size: 18px; font-weight: 900; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--bg-card); }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border-light); }
+    th { background: var(--bg-soft); font-weight: 800; color: var(--text-muted); }
+    .empty-msg { padding: 20px; text-align: center; color: var(--text-soft); font-size: 13.5px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9500; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 430px; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-md); }
+
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(24px); background: var(--toast-grad); color: #f8fafc; border: 1px solid var(--toast-border); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.25s; z-index: 9999; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <span class="brand-title" id="headerShopName">බුලත් කඩේ POS</span>
+        <span class="version-badge">23.1.23v</span>
+        <div class="brand-sub">විට · බුලත් · පුවක් · දුංකොළ · හුණු · පෙට්‍රල් 92 (2T) · ඔටෝ ඩීසල් · ලාම්පුතෙල්</div>
+      </div>
+      <div class="top-stats">
+        <div class="clock-pill" id="liveClock">--:--:--</div>
+        <div class="today-pill" id="topTodayIncome">අද මුදල්: රු. 0.00</div>
+        <div class="sync-pill offline" id="cloudSyncStatusPill">Sheet: Offline</div>
+        <button type="button" class="price-edit-toggle-btn" id="togglePriceEditModeBtn" aria-pressed="false">✎ මිල වෙනස් කරන්න: OFF</button>
+        <button type="button" class="theme-switch-btn" id="themeSwitchBtn" role="switch" aria-checked="false">
+          <span id="themeSwitchLabel">Light Mode</span>
+          <span class="theme-track"><span class="theme-knob"></span></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tab-bar" id="mainTabBar">
+      <button type="button" class="tab-btn active" data-tab="pos">POS</button>
+      <button type="button" class="tab-btn" data-tab="add-item">+ අලුත් අයිතම</button>
+      <button type="button" class="tab-btn" data-tab="today-income">අද දවසේ ආදායම</button>
+      <button type="button" class="tab-btn" data-tab="prices">මිල ගණන් / සැකසුම්</button>
+      <button type="button" class="tab-btn" data-tab="history">බිල් ඉතිහාසය / ණය</button>
+      <button type="button" class="tab-btn" data-tab="reports">වාර්තා</button>
+    </nav>
+
+    <section class="tab-panel active" id="tab-pos">
+      <div class="pos-grid">
+        <div>
+          <div class="card card-vita">
+            <div class="card-header">
+              <span class="card-title">විට වර්ග</span>
+              <span class="card-hint">Click = Bill · Edit Mode / Right-Click = මිල වෙනස්</span>
+            </div>
+            <div class="vita-grid" id="vitaGrid"></div>
+          </div>
+
+          <div class="card card-custom" id="customItemsCard" style="display:none;">
+            <div class="card-header">
+              <span class="card-title">අලුතින් එක් කළ අයිතම</span>
+              <span class="card-hint">Click = Bill · Edit Mode / Right-Click = මිල වෙනස්</span>
+            </div>
+            <div class="vita-grid" id="customItemsGrid"></div>
+          </div>
+
+          <div class="card card-loose">
+            <div class="card-header">
+              <span class="card-title">බුලත් · පුවක් · දුංකොළ · හුණු</span>
+              <span class="card-hint">මුදල/Qty දමා Enter හෝ පිටත tap කරන්න</span>
+            </div>
+
+            <div class="loose-item">
+              <div class="loose-top">
+                <span class="loose-label" id="bulathQtyLabel">බුලත්</span>
+                <span class="loose-subtotal" id="bulathPreview">රු. 0.00</span>
+              </div>
+              <div class="qty-preset-row">
+                <button type="button" class="quick-add-btn" data-preset-loose="bulath" data-preset-qty="5">5</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="bulath" data-preset-qty="10">10</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="bulath" data-preset-qty="15">15</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="bulath" data-preset-qty="20">20</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="bulath" data-preset-qty="25">25</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="bulath" data-preset-qty="30">30</button>
+              </div>
+              <div class="dual-input-grid">
+                <div>
+                  <label class="mini-field-label" for="bulathAmountInput">මුදල (රු.)</label>
+                  <input type="number" min="0" step="1" class="input-control" id="bulathAmountInput" placeholder="උදා: 100" />
+                </div>
+                <div>
+                  <label class="mini-field-label" for="bulathQtyInput">ප්‍රමාණය (කොළ)</label>
+                  <input type="number" min="0" step="0.1" class="input-control" id="bulathQtyInput" placeholder="කොළ ගණන" />
+                </div>
+              </div>
+            </div>
+
+            <div class="loose-item">
+              <div class="loose-top">
+                <span class="loose-label" id="puwakQtyLabel">පුවක්</span>
+                <span class="loose-subtotal" id="puwakPreview">රු. 0.00</span>
+              </div>
+              <div class="qty-preset-row">
+                <button type="button" class="quick-add-btn" data-preset-loose="puwak" data-preset-qty="5">5</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="puwak" data-preset-qty="10">10</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="puwak" data-preset-qty="15">15</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="puwak" data-preset-qty="20">20</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="puwak" data-preset-qty="25">25</button>
+                <button type="button" class="quick-add-btn" data-preset-loose="puwak" data-preset-qty="30">30</button>
+              </div>
+              <div class="dual-input-grid">
+                <div>
+                  <label class="mini-field-label" for="puwakAmountInput">මුදල (රු.)</label>
+                  <input type="number" min="0" step="1" class="input-control" id="puwakAmountInput" placeholder="උදා: 50" />
+                </div>
+                <div>
+                  <label class="mini-field-label" for="puwakQtyInput">ප්‍රමාණය (කෑලි)</label>
+                  <input type="number" min="0" step="0.1" class="input-control" id="puwakQtyInput" placeholder="කෑලි ගණන" />
+                </div>
+              </div>
+            </div>
+
+            <div class="loose-item">
+              <div class="loose-top">
+                <span class="loose-label">දුංකොළ</span>
+                <span class="loose-subtotal" id="dunkolaPreview">රු. 0.00</span>
+              </div>
+              <div class="dunkola-btns">
+                <button type="button" class="quick-add-btn" id="dunkola250Btn">දුංකොළ 250</button>
+                <button type="button" class="quick-add-btn" id="dunkola50Btn">50 කෑලි</button>
+                <button type="button" class="quick-add-btn" id="dunkola100Btn">100 කෑලි</button>
+              </div>
+              <input type="number" min="0" step="1" class="input-control" id="dunkolaQtyInput" placeholder="දුංකොළ ගණන" />
+            </div>
+
+            <div class="loose-item" style="margin-bottom:0;">
+              <div class="loose-top">
+                <span class="loose-label">හුණු</span>
+                <span class="loose-subtotal" id="hunuPreview">රු. 0.00</span>
+              </div>
+              <input type="number" min="0" step="1" class="input-control" id="hunuQtyInput" placeholder="හුණු ගණන" />
+            </div>
+          </div>
+
+          <div class="card card-fuel">
+            <div class="card-header">
+              <span class="card-title">ඉන්ධන (පෙට්‍රල් 92 · ඔටෝ ඩීසල් · ලාම්පුතෙල්)</span>
+              <span class="card-hint">✎ 1L Rate · Edit Mode / Right-Click = පොඩි tab මිල වෙන වෙනම</span>
+            </div>
+
+            <div class="fuel-block">
+              <div class="fuel-header">
+                <span class="fuel-title">පෙට්‍රල් 92</span>
+                <div class="fuel-header-right">
+                  <button type="button" class="fuel-edit-btn" id="editPetrol92RateBtn">✎ 1L / 2T</button>
+                  <button type="button" class="two-t-toggle-btn" id="petrol92TwoTBtn" aria-pressed="false">2T</button>
+                </div>
+              </div>
+              <div class="fuel-measures" id="petrol92Measures"></div>
+              <div class="custom-liter-box">
+                <span class="custom-liter-label">අවශ්‍ය ලීටර් ගණන:</span>
+                <input type="number" min="0" step="0.1" class="input-control custom-liter-input" id="petrol92CustomLitersInput" placeholder="ලීටර්" />
+              </div>
+            </div>
+
+            <div class="fuel-block">
+              <div class="fuel-header">
+                <span class="fuel-title">ඔටෝ ඩීසල්</span>
+                <div class="fuel-header-right">
+                  <button type="button" class="fuel-edit-btn" id="editDieselRateBtn">✎ 1L මිල</button>
+                </div>
+              </div>
+              <div class="fuel-measures" id="dieselMeasures"></div>
+              <div class="custom-liter-box">
+                <span class="custom-liter-label">අවශ්‍ය ලීටර් ගණන:</span>
+                <input type="number" min="0" step="0.1" class="input-control custom-liter-input" id="dieselCustomLitersInput" placeholder="ලීටර්" />
+              </div>
+            </div>
+
+            <div class="fuel-block" style="margin-bottom:0;">
+              <div class="fuel-header">
+                <span class="fuel-title">ලාම්පුතෙල්</span>
+                <div class="fuel-header-right">
+                  <button type="button" class="fuel-edit-btn" id="editKeroseneRateBtn">✎ 1L මිල</button>
+                </div>
+              </div>
+              <div class="fuel-measures" id="keroseneMeasures"></div>
+              <div class="custom-liter-box">
+                <span class="custom-liter-label">අවශ්‍ය ලීටර් ගණන:</span>
+                <input type="number" min="0" step="0.1" class="input-control custom-liter-input" id="keroseneCustomLitersInput" placeholder="ලීටර්" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bill-sticky">
+          <div class="card card-bill">
+            <div class="card-header">
+              <span class="card-title" id="billPanelTitle">වත්මන් බිල</span>
+              <button type="button" class="btn-danger" id="clearBillBtn">හිස් කරන්න</button>
+            </div>
+            <div class="bill-items-list" id="billItemsContainer">
+              <div class="empty-msg">බිලේ දැනට අයිතම නැත</div>
+            </div>
+            <div class="bill-total-box">
+              <span class="bill-total-label">මුළු එකතුව (රු. 10 වටය)</span>
+              <span class="bill-total-val" id="billGrandTotal">රු. 0.00</span>
+            </div>
+            <div class="cash-change-panel" id="cashChangePanel">
+              <div class="cash-row-top">
+                <label for="cashGivenInput">දුන් මුදල (රු.)</label>
+                <input type="number" min="0" step="1" class="input-control cash-input" id="cashGivenInput" placeholder="0.00" />
+              </div>
+              <div class="quick-cash-row">
+                <button type="button" class="quick-cash-btn" data-quick-cash="exact">Exact</button>
+                <button type="button" class="quick-cash-btn" data-quick-cash="100">+100</button>
+                <button type="button" class="quick-cash-btn" data-quick-cash="500">+500</button>
+                <button type="button" class="quick-cash-btn" data-quick-cash="1000">+1000</button>
+                <button type="button" class="quick-cash-btn" data-quick-cash="5000">+5000</button>
+              </div>
+              <div class="balance-box" id="balanceDisplayBox">
+                <span>ඉතිරි මුදල</span>
+                <span id="balanceAmountVal">රු. 0.00</span>
+              </div>
+            </div>
+            <div class="pay-mode-group">
+              <button type="button" class="pay-mode-btn active-cash" id="modeCashBtn">මුදලට (Cash)</button>
+              <button type="button" class="pay-mode-btn" id="modeCreditBtn">ණයට (Credit)</button>
+            </div>
+            <div class="credit-box" id="creditDetailsBox">
+              <div class="field-group" style="margin-bottom:8px;">
+                <label class="field-label" for="creditCustomerInput">පාරිභෝගික නම *</label>
+                <input type="text" class="input-control" id="creditCustomerInput" placeholder="උදා: සුනිල් මහතා" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="creditPhoneInput">දුරකථනය</label>
+                <input type="text" class="input-control" id="creditPhoneInput" placeholder="07X XXX XXXX" />
+              </div>
+            </div>
+            <div class="action-row">
+              <button type="button" class="btn-primary" id="completeBillBtn">බිල තහවුරු කරන්න</button>
+              <button type="button" class="btn-secondary" id="openTodayTabQuickBtn">අද ආදායම</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-add-item">
+      <div class="card card-custom">
+        <div class="card-header"><span class="card-title">අලුත් අයිතමයක් එක් කරන්න</span></div>
+        <div class="settings-grid">
+          <div class="field-group"><label class="field-label">නම *</label><input type="text" class="input-control" id="newItemNameInput" /></div>
+          <div class="field-group"><label class="field-label">මිල (රු.) *</label><input type="number" min="0" step="0.5" class="input-control" id="newItemPriceInput" /></div>
+          <div class="field-group">
+            <label class="field-label">කාණ්ඩය</label>
+            <select class="input-control" id="newItemCategorySelect">
+              <option value="වෙනත්">වෙනත්</option>
+              <option value="විට">විට</option>
+              <option value="ඉන්ධන">ඉන්ධන</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" id="addCustomItemBtn" style="margin-bottom:14px;">+ එකතු කරන්න</button>
+        <div class="table-wrap">
+          <table><thead><tr><th>නම</th><th>කාණ්ඩය</th><th>මිල</th><th>ක්‍රියා</th></tr></thead><tbody id="customItemsManageBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-today-income">
+      <div class="card">
+        <div class="card-header"><span class="card-title">අද දවසේ ආදායම</span></div>
+        <div class="summary-cards">
+          <div class="stat-box"><div class="stat-label">Cash</div><div class="stat-value" id="todayTotalCash">රු. 0.00</div></div>
+          <div class="stat-box"><div class="stat-label">ණය</div><div class="stat-value" id="todayTotalCredit">රු. 0.00</div></div>
+          <div class="stat-box"><div class="stat-label">බිල් ගණන</div><div class="stat-value" id="todayBillCount">0</div></div>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>බිල</th><th>අයිතම</th><th>ගෙවීම</th><th>මුදල</th></tr></thead><tbody id="todayBillsTableBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-prices">
+      <div class="card">
+        <div class="card-header"><span class="card-title">මිල ගණන් / Sheet Sync</span></div>
+        <div class="settings-grid">
+          <div class="field-group"><label class="field-label">Shop ID</label><input type="text" class="input-control" id="cloudShopIdInput" /></div>
+          <div class="field-group" style="grid-column:span 2;"><label class="field-label">Apps Script URL</label><input type="url" class="input-control" id="appsScriptUrlInput" /></div>
+        </div>
+        <button type="button" class="btn-primary" id="saveCloudConfigBtn" style="margin-bottom:14px;">Save Sheet</button>
+        <div class="settings-grid" id="vitaPriceInputs"></div>
+        <div class="settings-grid">
+          <div class="field-group"><label class="field-label">බුලත් 1</label><input type="number" class="input-control" id="priceBulathInput" /></div>
+          <div class="field-group"><label class="field-label">පුවක් 1</label><input type="number" class="input-control" id="pricePuwakInput" /></div>
+          <div class="field-group"><label class="field-label">දුංකොළ 1</label><input type="number" class="input-control" id="priceDunkolaInput" /></div>
+          <div class="field-group"><label class="field-label">දුංකොළ 250</label><input type="number" class="input-control" id="priceDunkola250Input" /></div>
+          <div class="field-group"><label class="field-label">හුණු 1</label><input type="number" class="input-control" id="priceHunuInput" /></div>
+          <div class="field-group"><label class="field-label">පෙට්‍රල් 92 (1L)</label><input type="number" class="input-control" id="pricePetrol92Input" /></div>
+          <div class="field-group"><label class="field-label">2T (1L)</label><input type="number" class="input-control" id="priceTwoTInput" /></div>
+          <div class="field-group"><label class="field-label">ඩීසල් (1L)</label><input type="number" class="input-control" id="priceDieselInput" /></div>
+          <div class="field-group"><label class="field-label">ලාම්පුතෙල් (1L)</label><input type="number" class="input-control" id="priceKeroseneInput" /></div>
+        </div>
+        <div class="action-row" style="max-width:420px;">
+          <button type="button" class="btn-primary" id="savePricesBtn">මිල Save කරන්න</button>
+          <button type="button" class="btn-secondary" id="resetFuelOverridesBtn">Reset Auto Fuel Tabs</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-history">
+      <div class="card">
+        <div class="card-header"><span class="card-title">බිල් ඉතිහාසය</span><button type="button" class="btn-danger" id="clearHistoryBtn">මකන්න</button></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>බිල</th><th>විස්තරය</th><th>ක්‍රමය</th><th>මුදල</th></tr></thead><tbody id="historyTableBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-reports">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Backup</span></div>
+        <div class="action-row" style="max-width:340px;">
+          <button type="button" class="btn-secondary" id="exportJsonBtn">Export JSON</button>
+          <button type="button" class="btn-secondary" id="importJsonTriggerBtn">Import JSON</button>
+          <input type="file" id="importJsonFileInput" accept=".json" style="display:none;" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Inline Price Edit Modal -->
+  <div class="modal-backdrop" id="priceEditModal">
+    <div class="modal-card">
+      <div class="card-header">
+        <span class="card-title" id="priceEditModalTitle">මිල වෙනස් කරන්න</span>
+        <button type="button" class="btn-secondary" style="padding:5px 9px;" id="closePriceEditModalBtn">✕</button>
+      </div>
+      <div class="field-group" style="margin-bottom:12px;">
+        <label class="field-label" id="priceEditLabel" for="priceEditValueInput">නව මිල (රු.)</label>
+        <input type="number" min="0" step="0.5" class="input-control" id="priceEditValueInput" />
+      </div>
+      <div class="field-group" id="priceEditExtraWrap" style="margin-bottom:12px;display:none;">
+        <label class="field-label" id="priceEditExtraLabel" for="priceEditExtraInput">2T ඔයිල් — 1L මිල (රු.)</label>
+        <input type="number" min="0" step="0.5" class="input-control" id="priceEditExtraInput" />
+      </div>
+      <div class="action-row" style="grid-template-columns:1fr 1fr 1fr;">
+        <button type="button" class="btn-primary" id="saveInlinePriceBtn">Save</button>
+        <button type="button" class="btn-secondary" id="resetSingleOverrideBtn" style="display:none;">Auto</button>
+        <button type="button" class="btn-secondary" id="cancelInlinePriceBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORAGE_PREFIX = "bulath_pos_23_1_23v_";
+      const LEGACY_PREFIXES = ["bulath_pos_23_1_22v_", "bulath_pos_23_1_21v_", "bulath_pos_23_1_20v_", "bulath_pos_23_1_19v_", "bulath_pos_23_1_18v_", "bulath_pos_v83_"];
+
+      const DEFAULT_PRICES = {
+        vita: {
+          "සාමාන්‍ය විට": 100,
+          "ස්පෙෂල් විට": 150,
+          "පැණි විට": 120,
+          "බුලත් විට (ලොකු)": 200,
+          "දුම්කොළ විට": 130,
+          "කපුරු විට": 120
+        },
+        bulath: 10,
+        puwak: 15,
+        dunkola: 5,
+        dunkola250Price: 250,
+        hunu: 20,
+        petrol92: 500,
+        twoT: 50,
+        diesel: 480,
+        kerosene: 350,
+        fuelMeasureOverrides: {}
+      };
+
+      const PETROL92_MEASURES = [
+        { key: "half_bottle", label: "බාගේ", liters: 0.5 },
+        { key: "bottle", label: "බෝතලය", liters: 0.75 },
+        { key: "liter", label: "ලීටරය", liters: 1 },
+        { key: "1_5l", label: "1.5L", liters: 1.5 },
+        { key: "2l", label: "2L", liters: 2 },
+        { key: "3l", label: "3L", liters: 3 }
+      ];
+
+      const STANDARD_MEASURES = [
+        { key: "kaala", label: "කාල", liters: 0.2 },
+        { key: "half_bottle", label: "බාගේ", liters: 0.5 },
+        { key: "bottle", label: "බෝතලය", liters: 0.8 },
+        { key: "1_5l", label: "1.5L", liters: 1.5 },
+        { key: "2l", label: "2L", liters: 2 },
+        { key: "3l", label: "3L", liters: 3 }
+      ];
+
+      function readJson(k) {
+        try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (_) { return null; }
+      }
+      function writeJson(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+      }
+      function migrate(name, fallback) {
+        const cur = readJson(STORAGE_PREFIX + name);
+        if (cur !== null) return cur;
+        for (const p of LEGACY_PREFIXES) {
+          const old = readJson(p + name);
+          if (old !== null) { writeJson(STORAGE_PREFIX + name, old); return old; }
+        }
+        return fallback;
+      }
+
+      const migratedPrices = migrate("prices", {}) || {};
+      const state = {
+        theme: (localStorage.getItem(STORAGE_PREFIX + "theme") === "dark") ? "dark" : "light",
+        priceEditMode: false,
+        editingTarget: null,
+        prices: Object.assign({}, DEFAULT_PRICES, migratedPrices, {
+          vita: Object.assign({}, DEFAULT_PRICES.vita, migratedPrices.vita || {}),
+          fuelMeasureOverrides: Object.assign({}, migratedPrices.fuelMeasureOverrides || {})
+        }),
+        customItems: migrate("customItems", []),
+        bill: migrate("bill", []),
+        bills: migrate("bills", []),
+        nextBillNo: Number(migrate("nextBillNo", 1)) || 1,
+        paymentMode: "cash",
+        petrol92TwoTActive: false
+      };
+
+      const SheetSync = {
+        getCfg() { return readJson(STORAGE_PREFIX + "sheet_cfg") || { shopId: "bulath_kade_01", webAppUrl: "" }; },
+        saveCfg(c) { writeJson(STORAGE_PREFIX + "sheet_cfg", c); },
+        push() {
+          const cfg = this.getCfg();
+          const pill = document.getElementById("cloudSyncStatusPill");
+          if (!cfg.webAppUrl) { if (pill) { pill.textContent = "Sheet: Offline"; pill.classList.add("offline"); } return; }
+          if (!navigator.onLine) return;
+          fetch(cfg.webAppUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ shopId: cfg.shopId, payload: { type: "sync_snapshot", state: { prices: state.prices, customItems: state.customItems, bills: state.bills, nextBillNo: state.nextBillNo } } })
+          }).then(() => { if (pill) { pill.textContent = "Sheet: Synced"; pill.classList.remove("offline"); } }).catch(() => {});
+        }
+      };
+
+      function toast(msg) {
+        const el = document.getElementById("toastBox");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function rs(n) { return "රු. " + (Number(n) || 0).toFixed(2); }
+      function round10(n) { return n <= 0 ? 0 : Math.ceil(n / 10) * 10; }
+
+      function fuelOverrideKey(fuelKey, measureKey, twoT) {
+        return fuelKey === "petrol92" ? `${fuelKey}_${measureKey}_${twoT ? "2t" : "p"}` : `${fuelKey}_${measureKey}`;
+      }
+
+      function getFuelMeasureAmount(fuelKey, measure, twoT) {
+        const ovKey = fuelOverrideKey(fuelKey, measure.key, twoT);
+        const ov = state.prices.fuelMeasureOverrides[ovKey];
+        if (typeof ov === "number" && Number.isFinite(ov)) {
+          return { amount: ov, isCustom: true, ovKey };
+        }
+        if (fuelKey === "petrol92") {
+          const fuelAmt = measure.key === "half_bottle"
+            ? state.prices.petrol92 / 2
+            : (measure.key === "bottle" ? state.prices.petrol92 * 0.75 : state.prices.petrol92 * measure.liters);
+          const oilAmt = twoT ? state.prices.twoT * measure.liters : 0;
+          return { amount: Number((fuelAmt + oilAmt).toFixed(2)), isCustom: false, ovKey };
+        }
+        if (fuelKey === "diesel") {
+          return { amount: Number((state.prices.diesel * measure.liters).toFixed(2)), isCustom: false, ovKey };
+        }
+        const amt = measure.key === "kaala" ? state.prices.kerosene / 5 : state.prices.kerosene * measure.liters;
+        return { amount: Number(amt.toFixed(2)), isCustom: false, ovKey };
+      }
+
+      function savePrices() {
+        writeJson(STORAGE_PREFIX + "prices", state.prices);
+        syncPriceInputs();
+        SheetSync.push();
+      }
+
+      function syncPriceInputs() {
+        document.getElementById("priceBulathInput").value = state.prices.bulath;
+        document.getElementById("pricePuwakInput").value = state.prices.puwak;
+        document.getElementById("priceDunkolaInput").value = state.prices.dunkola;
+        document.getElementById("priceDunkola250Input").value = state.prices.dunkola250Price;
+        document.getElementById("priceHunuInput").value = state.prices.hunu;
+        document.getElementById("pricePetrol92Input").value = state.prices.petrol92;
+        document.getElementById("priceTwoTInput").value = state.prices.twoT;
+        document.getElementById("priceDieselInput").value = state.prices.diesel;
+        document.getElementById("priceKeroseneInput").value = state.prices.kerosene;
+      }
+
+      function openPriceEditor(target) {
+        state.editingTarget = target;
+        document.getElementById("priceEditModalTitle").textContent = "මිල වෙනස් කරන්න — " + target.label;
+        document.getElementById("priceEditLabel").textContent = target.fieldLabel || "නව මිල (රු.)";
+        document.getElementById("priceEditValueInput").value = String(target.currentValue);
+
+        const extraWrap = document.getElementById("priceEditExtraWrap");
+        extraWrap.style.display = target.kind === "petrol92" ? "flex" : "none";
+        if (target.kind === "petrol92") document.getElementById("priceEditExtraInput").value = String(state.prices.twoT);
+
+        const resetBtn = document.getElementById("resetSingleOverrideBtn");
+        resetBtn.style.display = target.kind === "fuel_measure" && target.isCustom ? "inline-flex" : "none";
+
+        document.getElementById("priceEditModal").classList.add("open");
+        document.getElementById("priceEditValueInput").focus();
+      }
+
+      function closePriceEditor() {
+        state.editingTarget = null;
+        document.getElementById("priceEditModal").classList.remove("open");
+      }
+
+      function applyInlinePriceEdit() {
+        const t = state.editingTarget;
+        if (!t) return;
+        const val = Number(document.getElementById("priceEditValueInput").value);
+        if (!Number.isFinite(val) || val < 0) { toast("වලංගු මිලක් දාන්න"); return; }
+
+        if (t.kind === "vita") state.prices.vita[t.key] = val;
+        else if (t.kind === "dunkola250") state.prices.dunkola250Price = val;
+        else if (t.kind === "petrol92") {
+          state.prices.petrol92 = val;
+          const twoTVal = Number(document.getElementById("priceEditExtraInput").value);
+          if (Number.isFinite(twoTVal) && twoTVal >= 0) state.prices.twoT = twoTVal;
+        }
+        else if (t.kind === "diesel") state.prices.diesel = val;
+        else if (t.kind === "kerosene") state.prices.kerosene = val;
+        else if (t.kind === "fuel_measure") {
+          state.prices.fuelMeasureOverrides[t.ovKey] = val;
+        }
+        else if (t.kind === "custom") {
+          const item = state.customItems.find((x) => x.id === t.id);
+          if (item) { item.price = val; writeJson(STORAGE_PREFIX + "customItems", state.customItems); }
+        }
+
+        savePrices();
+        closePriceEditor();
+        renderAll();
+        toast(`${t.label} මිල යාවත්කාලීන වුණා`);
+      }
+
+      function addToBill(id, name, category, unitPrice, qty) {
+        const existing = state.bill.find((x) => x.id === id);
+        if (existing) {
+          existing.qty = Number((existing.qty + qty).toFixed(3));
+          existing.subtotal = Number((existing.qty * existing.unitPrice).toFixed(2));
+        } else {
+          state.bill.push({ id, name, category, unitPrice, qty, subtotal: Number((qty * unitPrice).toFixed(2)) });
+        }
+        writeJson(STORAGE_PREFIX + "bill", state.bill);
+        renderBill();
+      }
+
+      function commitLooseItem(kind) {
+        if (kind === "bulath") {
+          const qtyEl = document.getElementById("bulathQtyInput");
+          const amtEl = document.getElementById("bulathAmountInput");
+          const qty = Number(qtyEl.value || 0);
+          if (qty > 0) {
+            addToBill("loose_bulath", "බුලත්", "බුලත්·පුවක්·දුංකොළ·හුණු", state.prices.bulath, qty);
+            qtyEl.value = "";
+            amtEl.value = "";
+            renderLoosePreviews();
+          }
+        } else if (kind === "puwak") {
+          const qtyEl = document.getElementById("puwakQtyInput");
+          const amtEl = document.getElementById("puwakAmountInput");
+          const qty = Number(qtyEl.value || 0);
+          if (qty > 0) {
+            addToBill("loose_puwak", "පුවක්", "බුලත්·පුවක්·දුංකොළ·හුණු", state.prices.puwak, qty);
+            qtyEl.value = "";
+            amtEl.value = "";
+            renderLoosePreviews();
+          }
+        } else if (kind === "dunkola") {
+          const qtyEl = document.getElementById("dunkolaQtyInput");
+          const qty = Number(qtyEl.value || 0);
+          if (qty > 0) {
+            addToBill("loose_dunkola", "දුංකොළ", "බුලත්·පුවක්·දුංකොළ·හුණු", state.prices.dunkola, qty);
+            qtyEl.value = "";
+            renderLoosePreviews();
+          }
+        } else if (kind === "hunu") {
+          const qtyEl = document.getElementById("hunuQtyInput");
+          const qty = Number(qtyEl.value || 0);
+          if (qty > 0) {
+            addToBill("loose_hunu", "හුණු", "බුලත්·පුවක්·දුංකොළ·හුණු", state.prices.hunu, qty);
+            qtyEl.value = "";
+            renderLoosePreviews();
+          }
+        }
+      }
+
+      function commitCustomFuelLiters(fuelKey) {
+        const map = {
+          petrol92: { inputId: "petrol92CustomLitersInput", label: "පෙට්‍රල් 92", rate: state.prices.petrol92 + (state.petrol92TwoTActive ? state.prices.twoT : 0) },
+          diesel: { inputId: "dieselCustomLitersInput", label: "ඔටෝ ඩීසල්", rate: state.prices.diesel },
+          kerosene: { inputId: "keroseneCustomLitersInput", label: "ලාම්පුතෙල්", rate: state.prices.kerosene }
+        };
+        const cfg = map[fuelKey];
+        if (!cfg) return;
+        const el = document.getElementById(cfg.inputId);
+        const liters = Number(el.value || 0);
+        if (liters > 0) {
+          const suffix = fuelKey === "petrol92" && state.petrol92TwoTActive ? " + 2T" : "";
+          addToBill(`fuel_custom_${fuelKey}_${suffix ? "2t" : "p"}`, `${cfg.label} - ${liters}L${suffix}`, "ඉන්ධන", cfg.rate, liters);
+          el.value = "";
+          if (fuelKey === "petrol92" && state.petrol92TwoTActive) {
+            state.petrol92TwoTActive = false;
+            renderFuel();
+          }
+        }
+      }
+
+      function attachButtonAction(btn, onBillClick, editTarget) {
+        btn.addEventListener("click", () => {
+          if (state.priceEditMode && editTarget) openPriceEditor(editTarget);
+          else onBillClick();
+        });
+        btn.addEventListener("contextmenu", (e) => {
+          if (!editTarget) return;
+          e.preventDefault();
+          openPriceEditor(editTarget);
+        });
+      }
+
+      function renderVita() {
+        const grid = document.getElementById("vitaGrid");
+        grid.innerHTML = "";
+        Object.entries(state.prices.vita).forEach(([name, price]) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "vita-btn";
+          btn.innerHTML = `<span class="vita-name">${name}</span><span class="vita-price">${rs(price)}</span>`;
+          attachButtonAction(btn, () => addToBill("vita_" + name, name, "විට", price, 1), { kind: "vita", key: name, label: name, currentValue: price });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderCustom() {
+        const card = document.getElementById("customItemsCard");
+        const grid = document.getElementById("customItemsGrid");
+        const tbody = document.getElementById("customItemsManageBody");
+        card.style.display = state.customItems.length ? "block" : "none";
+        grid.innerHTML = "";
+        state.customItems.forEach((it) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "custom-item-btn";
+          btn.innerHTML = `<span class="vita-name">${it.name}</span><span class="custom-item-price">${rs(it.price)}</span>`;
+          attachButtonAction(btn, () => addToBill(it.id, it.name, it.category || "වෙනත්", it.price, 1), { kind: "custom", id: it.id, label: it.name, currentValue: it.price });
+          grid.appendChild(btn);
+        });
+        tbody.innerHTML = state.customItems.map((it, i) => `
+          <tr><td>${it.name}</td><td>${it.category}</td><td>${rs(it.price)}</td><td><button type="button" class="del-btn" data-del-custom="${i}">මකන්න</button></td></tr>
+        `).join("") || `<tr><td colspan="4" class="empty-msg">අයිතම නැත</td></tr>`;
+      }
+
+      function renderLoosePreviews() {
+        const bQty = Number(document.getElementById("bulathQtyInput").value || 0);
+        const pQty = Number(document.getElementById("puwakQtyInput").value || 0);
+        const dQty = Number(document.getElementById("dunkolaQtyInput").value || 0);
+        const hQty = Number(document.getElementById("hunuQtyInput").value || 0);
+        document.getElementById("bulathQtyLabel").textContent = bQty > 0 ? `බුලත් (Qty: ${bQty})` : "බුලත්";
+        document.getElementById("puwakQtyLabel").textContent = pQty > 0 ? `පුවක් (Qty: ${pQty})` : "පුවක්";
+        document.getElementById("bulathPreview").textContent = rs(bQty * state.prices.bulath);
+        document.getElementById("puwakPreview").textContent = rs(pQty * state.prices.puwak);
+        document.getElementById("dunkolaPreview").textContent = rs(dQty * state.prices.dunkola);
+        document.getElementById("hunuPreview").textContent = rs(hQty * state.prices.hunu);
+      }
+
+      function renderFuelBlock(container, fuelKey, fuelLabel, measures, twoT) {
+        container.innerHTML = "";
+        measures.forEach((m) => {
+          const info = getFuelMeasureAmount(fuelKey, m, twoT);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "measure-btn" + (info.isCustom ? " custom-override" : "");
+          btn.innerHTML = `
+            <span class="measure-name">${m.label}</span>
+            <span class="measure-price">${rs(info.amount)}</span>
+            ${info.isCustom ? `<span class="measure-tag">Custom</span>` : ""}
+          `;
+          attachButtonAction(
+            btn,
+            () => {
+              const suffix = fuelKey === "petrol92" && twoT ? " + 2T" : "";
+              addToBill(`fuel_${info.ovKey}`, `${fuelLabel} - ${m.label}${suffix}`, "ඉන්ධන", info.amount, 1);
+              if (fuelKey === "petrol92" && state.petrol92TwoTActive) {
+                state.petrol92TwoTActive = false;
+                renderFuel();
+              }
+            },
+            {
+              kind: "fuel_measure",
+              ovKey: info.ovKey,
+              isCustom: info.isCustom,
+              label: `${fuelLabel} — ${m.label}${fuelKey === "petrol92" && twoT ? " (2T)" : ""}`,
+              fieldLabel: "මෙම tab එකේ මිල (රු.)",
+              currentValue: info.amount
+            }
+          );
+          container.appendChild(btn);
+        });
+      }
+
+      function renderFuel() {
+        const twoTBtn = document.getElementById("petrol92TwoTBtn");
+        twoTBtn.classList.toggle("active", state.petrol92TwoTActive);
+        twoTBtn.textContent = state.petrol92TwoTActive ? "2T ON" : "2T";
+
+        renderFuelBlock(document.getElementById("petrol92Measures"), "petrol92", "පෙට්‍රල් 92", PETROL92_MEASURES, state.petrol92TwoTActive);
+        renderFuelBlock(document.getElementById("dieselMeasures"), "diesel", "ඔටෝ ඩීසල්", STANDARD_MEASURES, false);
+        renderFuelBlock(document.getElementById("keroseneMeasures"), "kerosene", "ලාම්පුතෙල්", STANDARD_MEASURES, false);
+      }
+
+      function renderBill() {
+        document.getElementById("billPanelTitle").textContent = `වත්මන් බිල (#${String(state.nextBillNo).padStart(4, "0")})`;
+        const wrap = document.getElementById("billItemsContainer");
+        if (!state.bill.length) {
+          wrap.innerHTML = `<div class="empty-msg">බිලේ දැනට අයිතම නැත</div>`;
+        } else {
+          wrap.innerHTML = state.bill.map((it, i) => `
+            <div class="bill-row">
+              <div><div class="bill-row-title">${it.name}</div><div class="bill-row-meta">${it.qty} × ${rs(it.unitPrice)} = <strong>${rs(it.subtotal)}</strong></div></div>
+              <div class="bill-row-actions">
+                <button type="button" class="qty-btn" data-dec="${i}">−</button>
+                <button type="button" class="qty-btn" data-inc="${i}">+</button>
+                <button type="button" class="del-btn" data-del="${i}">✕</button>
+              </div>
+            </div>
+          `).join("");
+        }
+        const total = round10(state.bill.reduce((s, x) => s + x.subtotal, 0));
+        document.getElementById("billGrandTotal").textContent = rs(total);
+        const given = Number(document.getElementById("cashGivenInput").value);
+        const box = document.getElementById("balanceDisplayBox");
+        const valEl = document.getElementById("balanceAmountVal");
+        if (!document.getElementById("cashGivenInput").value) {
+          box.classList.remove("short");
+          valEl.textContent = rs(0);
+        } else if (given < total) {
+          box.classList.add("short");
+          valEl.textContent = "හිඟ: " + rs(total - given);
+        } else {
+          box.classList.remove("short");
+          valEl.textContent = rs(given - total);
+        }
+      }
+
+      function renderStats() {
+        const today = new Date().toISOString().slice(0, 10);
+        const tb = state.bills.filter((b) => b.dateKey === today);
+        const cash = tb.filter((b) => b.paymentMode === "cash").reduce((s, b) => s + b.total, 0);
+        const credit = tb.filter((b) => b.paymentMode === "credit").reduce((s, b) => s + b.total, 0);
+        document.getElementById("topTodayIncome").textContent = "අද මුදල්: " + rs(cash);
+        document.getElementById("todayTotalCash").textContent = rs(cash);
+        document.getElementById("todayTotalCredit").textContent = rs(credit);
+        document.getElementById("todayBillCount").textContent = String(tb.length);
+        document.getElementById("todayBillsTableBody").innerHTML = tb.map((b) => `<tr><td>#${b.billNo}</td><td>${b.items.map((x) => x.name).join(", ")}</td><td>${b.paymentMode}</td><td>${rs(b.total)}</td></tr>`).join("") || `<tr><td colspan="4" class="empty-msg">බිල් නැත</td></tr>`;
+        document.getElementById("historyTableBody").innerHTML = state.bills.map((b) => `<tr><td>#${b.billNo} · ${b.dateKey}</td><td>${b.items.map((x) => x.name).join(", ")}</td><td>${b.paymentMode}</td><td>${rs(b.total)}</td></tr>`).join("") || `<tr><td colspan="4" class="empty-msg">ඉතිහාසය නැත</td></tr>`;
+      }
+
+      function renderAll() { renderVita(); renderCustom(); renderLoosePreviews(); renderFuel(); renderBill(); renderStats(); }
+
+      document.getElementById("editPetrol92RateBtn").addEventListener("click", () => openPriceEditor({ kind: "petrol92", label: "පෙට්‍රල් 92", fieldLabel: "පෙට්‍රල් 92 — 1L මිල (රු.)", currentValue: state.prices.petrol92 }));
+      document.getElementById("editDieselRateBtn").addEventListener("click", () => openPriceEditor({ kind: "diesel", label: "ඔටෝ ඩීසල්", fieldLabel: "ඔටෝ ඩීසල් — 1L මිල (රු.)", currentValue: state.prices.diesel }));
+      document.getElementById("editKeroseneRateBtn").addEventListener("click", () => openPriceEditor({ kind: "kerosene", label: "ලාම්පුතෙල්", fieldLabel: "ලාම්පුතෙල් — 1L මිල (රු.)", currentValue: state.prices.kerosene }));
+
+      document.getElementById("resetSingleOverrideBtn").addEventListener("click", () => {
+        const t = state.editingTarget;
+        if (!t || !t.ovKey) return;
+        delete state.prices.fuelMeasureOverrides[t.ovKey];
+        savePrices();
+        closePriceEditor();
+        renderAll();
+        toast("Auto formula එකට reset වුණා");
+      });
+
+      document.getElementById("resetFuelOverridesBtn").addEventListener("click", () => {
+        state.prices.fuelMeasureOverrides = {};
+        savePrices();
+        renderAll();
+        toast("සියලුම fuel tab custom මිල reset වුණා");
+      });
+
+      document.getElementById("togglePriceEditModeBtn").addEventListener("click", () => {
+        state.priceEditMode = !state.priceEditMode;
+        document.body.classList.toggle("price-edit-mode", state.priceEditMode);
+        const btn = document.getElementById("togglePriceEditModeBtn");
+        btn.classList.toggle("active", state.priceEditMode);
+        btn.textContent = state.priceEditMode ? "✎ මිල වෙනස් කරන්න: ON" : "✎ මිල වෙනස් කරන්න: OFF";
+        toast(state.priceEditMode ? "Click/Tap කර මිල වෙනස් කරන්න" : "Billing Mode ON");
+      });
+
+      document.getElementById("saveInlinePriceBtn").addEventListener("click", applyInlinePriceEdit);
+      document.getElementById("cancelInlinePriceBtn").addEventListener("click", closePriceEditor);
+      document.getElementById("closePriceEditModalBtn").addEventListener("click", closePriceEditor);
+
+      document.getElementById("dunkola250Btn").addEventListener("click", () => {
+        if (state.priceEditMode) openPriceEditor({ kind: "dunkola250", label: "දුංකොළ 250", currentValue: state.prices.dunkola250Price });
+        else addToBill("dunkola_250", "දුංකොළ 250", "බුලත්·පුවක්·දුංකොළ·හුණු", state.prices.dunkola250Price, 1);
+      });
+      document.getElementById("dunkola50Btn").addEventListener("click", () => addToBill("dunkola_50", "දුංකොළ (50 කෑලි)", "බුලත්·පුවක්·දුංකොළ·හුණු", state.prices.dunkola * 50, 1));
+      document.getElementById("dunkola100Btn").addEventListener("click", () => addToBill("dunkola_100", "දුංකොළ (100 කෑලි)", "බුලත්·පුවක්·දුංකොළ·හුණු", state.prices.dunkola * 100, 1));
+
+      document.getElementById("bulathAmountInput").addEventListener("input", (e) => {
+        const amt = Number(e.target.value || 0);
+        const qty = state.prices.bulath > 0 ? Number((amt / state.prices.bulath).toFixed(2)) : 0;
+        document.getElementById("bulathQtyInput").value = amt > 0 ? String(qty) : "";
+        renderLoosePreviews();
+      });
+      document.getElementById("bulathQtyInput").addEventListener("input", (e) => {
+        const qty = Number(e.target.value || 0);
+        document.getElementById("bulathAmountInput").value = qty > 0 ? String(Number((qty * state.prices.bulath).toFixed(2))) : "";
+        renderLoosePreviews();
+      });
+      document.getElementById("puwakAmountInput").addEventListener("input", (e) => {
+        const amt = Number(e.target.value || 0);
+        const qty = state.prices.puwak > 0 ? Number((amt / state.prices.puwak).toFixed(2)) : 0;
+        document.getElementById("puwakQtyInput").value = amt > 0 ? String(qty) : "";
+        renderLoosePreviews();
+      });
+      document.getElementById("puwakQtyInput").addEventListener("input", (e) => {
+        const qty = Number(e.target.value || 0);
+        document.getElementById("puwakAmountInput").value = qty > 0 ? String(Number((qty * state.prices.puwak).toFixed(2))) : "";
+        renderLoosePreviews();
+      });
+      document.getElementById("dunkolaQtyInput").addEventListener("input", renderLoosePreviews);
+      document.getElementById("hunuQtyInput").addEventListener("input", renderLoosePreviews);
+
+      [
+        ["bulathQtyInput", "bulath"],
+        ["bulathAmountInput", "bulath"],
+        ["puwakQtyInput", "puwak"],
+        ["puwakAmountInput", "puwak"],
+        ["dunkolaQtyInput", "dunkola"],
+        ["hunuQtyInput", "hunu"]
+      ].forEach(([id, kind]) => {
+        const el = document.getElementById(id);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); commitLooseItem(kind); }
+        });
+        el.addEventListener("change", () => commitLooseItem(kind));
+      });
+
+      [
+        ["petrol92CustomLitersInput", "petrol92"],
+        ["dieselCustomLitersInput", "diesel"],
+        ["keroseneCustomLitersInput", "kerosene"]
+      ].forEach(([id, fuelKey]) => {
+        const el = document.getElementById(id);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); commitCustomFuelLiters(fuelKey); }
+        });
+        el.addEventListener("change", () => commitCustomFuelLiters(fuelKey));
+      });
+
+      document.querySelectorAll("[data-preset-loose]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const kind = btn.getAttribute("data-preset-loose");
+          const qty = Number(btn.getAttribute("data-preset-qty"));
+          if (kind === "bulath") addToBill("loose_bulath", "බුලත්", "බුලත්·පුවක්·දුංකොළ·හුණු", state.prices.bulath, qty);
+          else addToBill("loose_puwak", "පුවක්", "බුලත්·පුවක්·දුංකොළ·හුණු", state.prices.puwak, qty);
+        });
+      });
+
+      document.getElementById("petrol92TwoTBtn").addEventListener("click", () => {
+        state.petrol92TwoTActive = !state.petrol92TwoTActive;
+        renderFuel();
+      });
+
+      document.getElementById("cashGivenInput").addEventListener("input", renderBill);
+      document.querySelectorAll("[data-quick-cash]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const total = round10(state.bill.reduce((s, x) => s + x.subtotal, 0));
+          const mode = b.getAttribute("data-quick-cash");
+          const inp = document.getElementById("cashGivenInput");
+          inp.value = mode === "exact" ? String(total) : String((Number(inp.value) || 0) + Number(mode));
+          renderBill();
+        });
+      });
+
+      document.getElementById("modeCashBtn").addEventListener("click", () => {
+        state.paymentMode = "cash";
+        document.getElementById("modeCashBtn").classList.add("active-cash");
+        document.getElementById("modeCreditBtn").classList.remove("active-credit");
+        document.getElementById("creditDetailsBox").classList.remove("show");
+        document.getElementById("cashChangePanel").classList.remove("hidden");
+      });
+
+      document.getElementById("modeCreditBtn").addEventListener("click", () => {
+        state.paymentMode = "credit";
+        document.getElementById("modeCreditBtn").classList.add("active-credit");
+        document.getElementById("modeCashBtn").classList.remove("active-cash");
+        document.getElementById("creditDetailsBox").classList.add("show");
+        document.getElementById("cashChangePanel").classList.add("hidden");
+      });
+
+      document.getElementById("completeBillBtn").addEventListener("click", () => {
+        if (!state.bill.length) return toast("අයිතම එකතු කරන්න");
+        const total = round10(state.bill.reduce((s, x) => s + x.subtotal, 0));
+        const customer = document.getElementById("creditCustomerInput").value.trim();
+        if (state.paymentMode === "credit" && !customer) return toast("ණය නම දාන්න");
+        state.bills.unshift({
+          billNo: state.nextBillNo++,
+          dateKey: new Date().toISOString().slice(0, 10),
+          items: state.bill.slice(),
+          total,
+          paymentMode: state.paymentMode,
+          customerName: customer
+        });
+        writeJson(STORAGE_PREFIX + "bills", state.bills);
+        writeJson(STORAGE_PREFIX + "nextBillNo", state.nextBillNo);
+        state.bill = [];
+        writeJson(STORAGE_PREFIX + "bill", []);
+        document.getElementById("cashGivenInput").value = "";
+        document.getElementById("creditCustomerInput").value = "";
+        renderAll();
+        SheetSync.push();
+        toast("බිල සේව් වුණා");
+      });
+
+      document.getElementById("clearBillBtn").addEventListener("click", () => {
+        state.bill = [];
+        writeJson(STORAGE_PREFIX + "bill", []);
+        renderBill();
+      });
+
+      document.getElementById("openTodayTabQuickBtn").addEventListener("click", () => {
+        const tabBtn = document.querySelector('.tab-btn[data-tab="today-income"]');
+        if (tabBtn) tabBtn.click();
+      });
+
+      document.getElementById("addCustomItemBtn").addEventListener("click", () => {
+        const name = document.getElementById("newItemNameInput").value.trim();
+        const price = Number(document.getElementById("newItemPriceInput").value);
+        const category = document.getElementById("newItemCategorySelect").value;
+        if (!name || !Number.isFinite(price)) return;
+        state.customItems.push({ id: "c_" + Date.now(), name, price, category });
+        writeJson(STORAGE_PREFIX + "customItems", state.customItems);
+        document.getElementById("newItemNameInput").value = "";
+        document.getElementById("newItemPriceInput").value = "";
+        renderCustom();
+        SheetSync.push();
+      });
+
+      document.getElementById("savePricesBtn").addEventListener("click", () => {
+        state.prices.bulath = Number(document.getElementById("priceBulathInput").value) || 0;
+        state.prices.puwak = Number(document.getElementById("pricePuwakInput").value) || 0;
+        state.prices.dunkola = Number(document.getElementById("priceDunkolaInput").value) || 0;
+        state.prices.dunkola250Price = Number(document.getElementById("priceDunkola250Input").value) || 0;
+        state.prices.hunu = Number(document.getElementById("priceHunuInput").value) || 0;
+        state.prices.petrol92 = Number(document.getElementById("pricePetrol92Input").value) || 0;
+        state.prices.twoT = Number(document.getElementById("priceTwoTInput").value) || 0;
+        state.prices.diesel = Number(document.getElementById("priceDieselInput").value) || 0;
+        state.prices.kerosene = Number(document.getElementById("priceKeroseneInput").value) || 0;
+        savePrices();
+        renderAll();
+        toast("මිල Save වුණා");
+      });
+
+      document.getElementById("saveCloudConfigBtn").addEventListener("click", () => {
+        SheetSync.saveCfg({
+          shopId: document.getElementById("cloudShopIdInput").value.trim() || "bulath_kade_01",
+          webAppUrl: document.getElementById("appsScriptUrlInput").value.trim()
+        });
+        SheetSync.push();
+        toast("Sheet Save වුණා");
+      });
+
+      document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+        state.bills = [];
+        writeJson(STORAGE_PREFIX + "bills", []);
+        renderStats();
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ prices: state.prices, customItems: state.customItems, bills: state.bills, nextBillNo: state.nextBillNo }, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "bulath-pos-backup.json";
+        a.click();
+      });
+
+      document.getElementById("importJsonTriggerBtn").addEventListener("click", () => document.getElementById("importJsonFileInput").click());
+      document.getElementById("importJsonFileInput").addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const d = JSON.parse(String(r.result));
+          if (d.prices) state.prices = Object.assign({}, DEFAULT_PRICES, d.prices, { fuelMeasureOverrides: (d.prices && d.prices.fuelMeasureOverrides) || {} });
+          if (Array.isArray(d.customItems)) state.customItems = d.customItems;
+          if (Array.isArray(d.bills)) state.bills = d.bills;
+          if (d.nextBillNo) state.nextBillNo = d.nextBillNo;
+          savePrices();
+          renderAll();
+          toast("Restore වුණා");
+        };
+        r.readAsText(f);
+      });
+
+      document.addEventListener("click", (e) => {
+        const tabBtn = e.target.closest(".tab-btn[data-tab]");
+        if (tabBtn) {
+          const t = tabBtn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === tabBtn));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + t));
+          return;
+        }
+        const dec = e.target.closest("[data-dec]");
+        if (dec) { const i = Number(dec.dataset.dec); if (--state.bill[i].qty <= 0) state.bill.splice(i, 1); else state.bill[i].subtotal = state.bill[i].qty * state.bill[i].unitPrice; renderBill(); }
+        const inc = e.target.closest("[data-inc]");
+        if (inc) { const i = Number(inc.dataset.inc); state.bill[i].qty++; state.bill[i].subtotal = state.bill[i].qty * state.bill[i].unitPrice; renderBill(); }
+        const del = e.target.closest("[data-del]");
+        if (del) { state.bill.splice(Number(del.dataset.del), 1); renderBill(); }
+        const dc = e.target.closest("[data-del-custom]");
+        if (dc) { state.customItems.splice(Number(dc.dataset.delCustom), 1); writeJson(STORAGE_PREFIX + "customItems", state.customItems); renderCustom(); }
+      });
+
+      document.getElementById("themeSwitchBtn").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.documentElement.style.colorScheme = state.theme;
+        localStorage.setItem(STORAGE_PREFIX + "theme", state.theme);
+        document.getElementById("themeSwitchLabel").textContent = state.theme === "dark" ? "Dark Mode" : "Light Mode";
+      });
+
+      // Init
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.style.colorScheme = state.theme;
+      document.getElementById("themeSwitchLabel").textContent = state.theme === "dark" ? "Dark Mode" : "Light Mode";
+      const cfg = SheetSync.getCfg();
+      document.getElementById("cloudShopIdInput").value = cfg.shopId || "bulath_kade_01";
+      document.getElementById("appsScriptUrlInput").value = cfg.webAppUrl || "";
+      syncPriceInputs();
+      setInterval(() => { document.getElementById("liveClock").textContent = new Date().toLocaleTimeString("si-LK", { hour12: true }); }, 1000);
+      renderAll();
+      SheetSync.push();
+    })();
+  </script>
+</body>
+</html>
